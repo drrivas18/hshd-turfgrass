@@ -1,0 +1,34 @@
+# Datos (publicados en Zenodo: https://doi.org/10.5281/zenodo.24758946)
+data/
+release/
+*.dat
+*.npz
+*.zip
+*.csv.gz
+
+# Resultados regenerables y entornos locales
+results/
+models/
+Cesped/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+
+# Fotos con personas y PDFs sueltos
+Fotos_Exper/
+/*.pdf
+
+# LaTeX: archivos auxiliares
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.tmp
+papers/**/main.pdf
+papers/**/main_standalone.tex

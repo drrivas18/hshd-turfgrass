@@ -41,8 +41,9 @@ Run the scripts from the repository root, in this order. Each one writes to `dat
 | 7 | `src/reducir_cubos.py`, `src/calibrar_exposiciones.py 15.0 20.0` | 4 × 4-binned cubes for 10, 15 and 20 ms |
 | 8 | `src/exportar_envi.py`, `src/preparar_release.py` | ENVI export and the Zenodo package |
 | 9 | `papers/01_scientific_data/scripts/figuras_sd.py` | figures of the data descriptor |
+| 10 | `src/calibrar_metodoD.py` | rim-free calibration D of the 10 ms cubes (`data/interim/reducidos_4x4_metodoD.npz`, `data/processed/pixeles_metodo_D_10ms.csv.gz`) |
 
-`src/calibracion.py` holds the three calibrations (A: panel in the NIR plus tray rim in the visible; B: NIR only; C: SNV). `src/hsi_io.py` reads the ENVI cubes. The other scripts in `src/` (models, band selection, exposure analysis) and `notebooks/CNN_HSHD_Colab.ipynb` are exploratory analyses that build on these products.
+`src/calibracion.py` holds the three calibrations (A: panel in the NIR plus tray rim in the visible; B: NIR only; C: SNV). `src/calibrar_metodoD.py` adds calibration D, which does not use the tray rims: the visible bands are scaled by the panel level in the NIR (810–905 nm) of each cube and by one constant per band common to all cubes, so that the near-infrared is identical to method A. `src/hsi_io.py` reads the ENVI cubes. The other scripts in `src/` (models, band selection, exposure analysis) and `notebooks/CNN_HSHD_Colab.ipynb` are exploratory analyses that build on these products.
 
 Comments and variable names are in Spanish.
 

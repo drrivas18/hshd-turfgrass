@@ -1,0 +1,625 @@
+% =====================================================================
+%  Data Descriptor -- Scientific Data
+%  VERSION EN ESPAÑOL para revisión de los coautores (2026-12-02).
+%  La versión que se envía a la revista es main.tex (inglés). Las figuras
+%  se mantienen en inglés porque son las mismas del envío.
+%  Compilar:  latexmk -pdf main_es.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{spanish.ldf}{%
+  \usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}}{%
+  \AtBeginDocument{\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}%
+    \renewcommand{\abstractname}{Resumen}\renewcommand{\refname}{Referencias}}%
+  \hyphenpenalty=4000 \exhyphenpenalty=4000}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,threeparttable,xcolor,url,textcomp}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage{authblk}
+\renewcommand\Authand{ y }
+\renewcommand\Authands{ y }
+\usepackage[super,sort&compress,comma]{natbib}
+\usepackage{lineno}
+\usepackage{setspace}
+\onehalfspacing
+\linenumbers
+\graphicspath{{figures/}}
+\emergencystretch=3em
+\newcommand{\urlprefix}{}
+\usepackage{xspace}
+\newcommand{\nm}{\,nm\xspace}
+\newcommand{\ms}{\,ms\xspace}
+
+\title{Imágenes hiperespectrales a lo largo del tiempo de césped contaminado con gasolina, diluyente de pintura y aceite de motor}
+
+\author[1]{David Rivas-Lalaleo\thanks{Autor de correspondencia: drrivas@espe.edu.ec}}
+\author[2]{Carlos Hernández-Orellana}
+\author[1]{Fernando Caicedo-Altamirano}
+\author[2]{Carlos Bran}
+\author[3]{José Luis Mira-Serrano}
+\author[3]{Jesús Barba-Romero}
+\author[1]{Rosa Granizo-López}
+\author[1]{Marcelo Alvarez-Veintimilla}
+\author[1]{Victor Bautista-Naranjo}
+\author[4]{Germania Vayas-Ortega}
+\affil[1]{Universidad de las Fuerzas Armadas -- ESPE, Sangolquí, Ecuador}
+\affil[2]{Instituto de Investigación e Innovación en Electrónica, Universidad Don Bosco, Soyapango, El Salvador}
+\affil[3]{Universidad de Castilla-La Mancha, Ciudad Real, España}
+\affil[4]{Centro de Investigación Empresa Sociedad y Tecnología (ESTec), Facultad de Ciencias Económicas, Administrativas y Negocios, Universidad Tecnológica Indoamérica, Ambato, Ecuador}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------
+\begin{abstract}
+\noindent
+Los derrames de hidrocarburos sobre suelo con vegetación son comunes en entornos urbanos, industriales y
+junto a las carreteras, pero escasean los datos de imagen abiertos que sigan la respuesta de la vegetación desde
+el momento del derrame. Presentamos 124 cubos hiperespectrales (1024\,$\times$\,1024 píxeles, 20 bandas entre
+400 y 1000\nm, 13 de ellas calibradas radiométricamente, 526--905\nm) de cuatro bandejas de césped vivo
+fotografiadas al aire libre durante siete días. Una bandeja se mantuvo limpia como control y las otras
+recibieron 20\,ml de gasolina, diluyente de pintura (thinner) o aceite de motor usado. Cada una de las 31
+sesiones, incluida una antes de la contaminación para cada bandeja tratada, se registró con cuatro tiempos de
+exposición. Además de los cubos ENVI originales, la publicación añade tablas de control de calidad por cubo,
+cubos de reflectancia relativa obtenidos con una calibración que resuelve la saturación de la referencia
+blanca, mapas de índices de vegetación, máscaras del área dañada verificadas por un experto y tablas de píxeles
+listas para el análisis. Los datos permiten estudiar las firmas espectrales y la cinética del daño por
+hidrocarburos, entrenar y comparar métodos de detección y clasificación, y diseñar sensores con pocas bandas.
+\end{abstract}
+
+% ---------------------------------------------------------------------
+\section*{Antecedentes y resumen}
+
+Las liberaciones accidentales de combustibles, solventes y lubricantes llegan a suelos con vegetación con mucha
+más frecuencia que los grandes derrames marinos que dominan la literatura de teledetección\cite{leifer2012}.
+Las fugas en gasolineras, talleres y oleoductos, los vertidos ilegales y los accidentes de tránsito exponen el
+césped y los cultivos a derivados ligeros y pesados del petróleo cuyos efectos sobre el dosel difieren: los
+combustibles y solventes volátiles dañan el tejido y luego se evaporan, mientras que los aceites lubricantes
+recubren las hojas y persisten\cite{arellano2015}. Detectar estos eventos a tiempo, delimitar el área afectada
+y reconocer el tipo de producto son necesidades prácticas para la respuesta a emergencias y la remediación, y la
+teledetección óptica de la vegetación es una de las pocas formas de hacerlo sobre grandes áreas con
+vegetación\cite{lassalle2020}.
+
+La espectroscopía de imagen es adecuada para esta tarea porque el estrés de la vegetación modifica la absorción
+de la clorofila en el rojo, la posición y la pendiente del borde rojo y la meseta del infrarrojo cercano
+(NIR)\cite{horler1983,gitelson1994,smith2004,mahlein2016}. Trabajos previos han usado datos hiperespectrales
+aéreos y satelitales para cartografiar el daño por hidrocarburos en bosques y para detectar fugas de gas a
+través del estrés de las plantas\cite{arellano2015,smith2004}. Experimentos de campo controlados con gasolina y
+diésel mostraron cambios en la absorción de la clorofila y en el borde rojo de pastos y cultivos, medidos sobre
+todo con espectrorradiómetros de campo\cite{sanches2013,sanches2014,gurtler2018,gurtler2022}, y experimentos
+en macetas mostraron que la respuesta depende de la concentración del contaminante\cite{serranocalvo2021}.
+Escenas de referencia públicas como Indian Pines\cite{baumgardner2015} han impulsado el desarrollo de métodos de
+clasificación hiperespectral\cite{bioucas2013}, pero la mayoría de los datasets hiperespectrales públicos
+describen la cobertura del suelo en una sola adquisición\cite{gewali2018}. Existen datasets de imagen abiertos de
+estrés vegetal, por ejemplo de hojas de vid con síntomas bióticos y abióticos\cite{ryckewaert2023} o de
+remolacha azucarera bajo estrés por sequía, nitrógeno y malezas\cite{khanna2019}, pero no incluyen
+hidrocarburos. Hasta donde sabemos, ningún dataset abierto combina (i) un momento, producto y volumen de
+aplicación conocidos, (ii) un control sin contaminar y una imagen previa a la contaminación de la misma
+bandeja, (iii) repetición diaria durante la primera semana y (iv) varias exposiciones de la misma escena.
+
+El Hydrocarbon Spill Hyperspectral Dataset (HSHD) se publicó primero como archivos crudos de la
+cámara\cite{hshd2024} y se presentó en un artículo de congreso que describió el sistema de
+adquisición\cite{rivas2025ictis}; un segundo artículo de congreso exploró el balance de blancos de las mismas
+imágenes\cite{rivas2025wb}. Este Data Descriptor documenta el conjunto completo de 124 cubos y añade el
+procesamiento que necesita quien reutilice los datos y que faltaba en la publicación original: la
+caracterización de qué bandas aportan información calibrada independiente, la detección del panel de referencia
+y de la bandeja en cada cubo, una calibración de reflectancia válida aunque el panel blanco esté saturado en las
+bandas visibles, máscaras del área dañada y tablas de píxeles listas para usar. La Figura~\ref{fig:design}
+resume la escena y el diseño de la adquisición.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_scene_design}
+\caption{\textbf{Escena y diseño de la adquisición.} \textbf{a}, Sitio experimental en el campus de la UCLM con
+las cuatro bandejas de césped, la cámara hiperespectral en su trípode y el panel Spectralon. \textbf{b}, Vista
+cenital de la cámara sobre una bandeja, con el panel en su soporte. \textbf{c}, Composición en falso color
+(653/558/590\nm, números digitales crudos) del cubo \texttt{g0005}, bandeja de gasolina inmediatamente después
+de la aplicación, con el panel (rojo), la bandeja (amarillo) y la zona de aplicación usada como etiqueta
+temprana (círculo blanco discontinuo). \textbf{d}, Sesiones por bandeja y día con la hora de adquisición (UTC)
+del primer cubo; cada sesión contiene cuatro cubos (10, 15, 20 y 25\ms). Los rombos marcan las imágenes de las
+bandejas tratadas antes de la contaminación.}
+\label{fig:design}
+\end{figure}
+
+Entre los usos posibles están: describir la dinámica espectral y espacial del daño que causa cada producto;
+entrenar y evaluar clasificadores por píxel y por parche para detectar la contaminación e identificar el
+producto, con un protocolo de un día fuera; evaluar la detección temprana el mismo día del derrame; seleccionar
+un conjunto reducido de bandas para sensores multiespectrales o de dron; y estudiar estrategias de calibración
+cuando la referencia se satura.
+
+% ---------------------------------------------------------------------
+\section*{Métodos}
+
+\subsection*{Montaje experimental}
+El césped se cultivó a partir de una mezcla comercial de semillas en la que la festuca alta (\emph{Festuca
+arundinacea} Schreb.) representa el 70--85\,\% de la semilla, sembrada sobre un sustrato comercial para césped
+con arena, en cuatro bandejas de plástico de 30\,$\times$\,30\,$\times$\,5\,cm mantenidas en las mismas
+condiciones durante 15 días\cite{rivas2025ictis}. Tres bandejas eran negras y una, usada como control, tenía el
+borde de color terracota (Fig.~\ref{fig:design}a). Las bandejas se fotografiaron al aire libre con luz solar
+natural en una terraza del campus de Ciudad Real de la Universidad de Castilla-La Mancha (UCLM), España
+(posición GNSS registrada por la cámara: 38.990\,$^\circ$N, 3.920\,$^\circ$O). La cámara se fijó en un trípode
+mirando verticalmente hacia abajo a 60\,cm de la superficie del césped, y las bandejas se colocaron debajo una a
+una, de modo que la geometría de observación fue la misma en todos los cubos (Fig.~\ref{fig:design}a,b). Un
+panel de referencia blanco Spectralon de 5\,$\times$\,5\,cm se colocó en un pequeño soporte junto a la bandeja
+para que apareciera en la esquina superior izquierda de todas las imágenes (Fig.~\ref{fig:design}b,c). A esta
+distancia, un píxel corresponde a unos 0.35\,mm sobre la bandeja (la bandeja de 30\,cm ocupa 844--854 píxeles).
+
+\subsection*{Tratamientos de contaminación}
+Las bandejas se etiquetaron por tratamiento: \texttt{m} (control limpio), \texttt{g} (gasolina sin plomo de 95
+octanos), \texttt{d} (thinner a base de acetona) y \texttt{a} (aceite de motor usado). El día 0 (10 de abril de
+2024), cada bandeja tratada se fotografió primero limpia. Después se vertieron 20\,ml del producto, medidos con
+un vaso graduado, desde unos 20\,cm sobre el césped, empezando por el centro de la bandeja y siguiendo en
+círculo a su alrededor. Cada producto se aplicó una sola vez, después de la sesión previa a la contaminación de
+su bandeja (que terminó entre las 10:58 y las 11:05 UTC) y antes de su primera sesión posterior (11:09, 11:16 y
+11:21 UTC para gasolina, thinner y aceite de motor; la hora local es UTC+2). Las bandejas permanecieron al aire
+libre, sin cubrir, durante todo el experimento y no recibieron ningún otro tratamiento; no se registró si se
+regaron.
+
+\subsection*{Adquisición de imágenes}
+Las imágenes se adquirieron con una cámara hiperespectral Senop HSC-2 de captura secuencial (número de serie
+7002819) basada en un interferómetro Fabry--Pérot sintonizable\cite{honkavaara2013}. Cada cubo tiene
+1024\,$\times$\,1024 píxeles y 20 bandas con centros nominales entre 400 y 1000\nm (Tabla~\ref{tab:bands}); las
+bandas se registran una tras otra en unos 0.5\,s. En cada sesión se registró una secuencia de cuatro cubos con
+tiempos de exposición de 10, 15, 20 y 25\ms, en ese orden, en unos 4 minutos. Primero se fotografió la bandeja
+de control y luego las de gasolina, thinner y aceite de motor. Las sesiones se hicieron los días 0, 1, 2, 4, 5,
+6 y 7 después de la contaminación (el día 3 no hubo capturas) entre las 10:16 y las 11:22 UTC (12:16--13:22 hora
+local) (Fig.~\ref{fig:design}d). La semana fue seca y mayormente despejada: la estación de Ciudad Real de la
+Agencia Estatal de Meteorología (AEMET), en el mismo lugar, registró 6.0\,mm de precipitación en todo abril de
+2024\cite{aemet2024}, y el reanálisis ERA5\cite{hersbach2020} indica ausencia de precipitación entre el 10 y el
+17 de abril, máximas diarias de 20--28\,$^\circ$C, mínimas de 4--14\,$^\circ$C y 12--13\,h de sol al día. En los
+momentos de adquisición, la nubosidad total de ERA5 fue como máximo del 27\,\% y la irradiancia descendente de
+onda corta de 712--825\,W\,m$^{-2}$ (Tabla~\ref{tab:meteo}; también se entrega como
+\texttt{session\_conditions\_era5.csv} en el registro de datos). En total, el dataset contiene 31 sesiones y 124
+cubos: 7 sesiones del control y 8 de cada bandeja tratada (una antes y siete después de la contaminación). El
+software de la cámara guardó cada cubo como un par de archivos ENVI (secuencial por bandas, enteros sin signo de
+16 bits, big-endian), cuya cabecera registra la hora de adquisición, el tiempo de integración, los centros de
+banda, el ancho a media altura (FWHM), la ganancia radiométrica por banda, la posición GNSS y las mediciones
+inerciales.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Bandas de los cubos de la Senop HSC-2.} Índice en el archivo, centro nominal y FWHM según la
+cabecera, estado, y fracción saturada del panel blanco y del césped (máximo entre cubos) en cada exposición.}
+\label{tab:bands}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrlrrrr@{\hskip 12pt}r}
+\toprule
+ & & & & \multicolumn{4}{c}{Panel saturado (\%)} & Césped sat. (\%)\\
+\cmidrule(lr){5-8}\cmidrule(lr){9-9}
+Índice & $\lambda$ (nm) & FWHM (nm) & Estado & 10\ms & 15\ms & 20\ms & 25\ms & 25\ms\\
+\midrule
+0 & 1000.0 & -- & duplicada & & & & & \\
+1--4 & 400.0--494.7 & -- & duplicada & & & & & \\
+5 & 526.3 & 12 & anómala$^a$ & 100 & 100 & 100 & 100 & 0.4\\
+6 & 557.9 & 12 & usada & 100 & 100 & 100 & 100 & 8.7\\
+7 & 589.5 & 11 & usada & 100 & 100 & 100 & 100 & 3.1\\
+8 & 621.1 & 13 & usada & 100 & 100 & 100 & 100 & 0.8\\
+9 & 652.6 & 10 & usada & 99 & 100 & 100 & 100 & 0.1\\
+10 & 684.2 & 11 & usada & 100 & 100 & 100 & 100 & 0.3\\
+11 & 715.8 & 11 & usada & 99 & 100 & 100 & 100 & 2.3\\
+12 & 747.4 & 11 & usada & 28 & 100 & 100 & 100 & 22.4\\
+13 & 778.9 & 11 & usada & 0 & 99 & 100 & 100 & 7.7\\
+14 & 810.5 & 11 & usada & 0 & 3 & 100 & 100 & 0.0\\
+15 & 842.1 & 17 & usada & 0 & 0 & 100 & 100 & 0.0\\
+16 & 873.7 & 16 & usada & 0 & 0 & 41 & 100 & 0.0\\
+17 & 905.3 & 16 & usada & 0 & 0 & 0 & 0 & 0.0\\
+18--19 & 936.8--968.4 & -- & duplicada & & & & & \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $^a$ En 21 de los 31 cubos de 10\ms. Entre 10 y 20\ms el césped se satura en menos del
+3\,\% de los píxeles en todas las bandas.
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{\textbf{Condiciones atmosféricas en el momento de cada cubo de 10\,ms.} Nubosidad total, irradiancia
+descendente de onda corta y temperatura del aire a 2\,m del reanálisis ERA5 (archivo de Open-Meteo, punto de malla
+más cercano a 38.99\,$^\circ$N, 3.92\,$^\circ$O), interpoladas linealmente en el tiempo a la hora de adquisición.}
+\label{tab:meteo}
+\begin{tabular}{llllrrrr}
+\toprule
+Fecha & Día & Bandeja & Cubo & UTC & Nubes (\%) & OC (W\,m$^{-2}$) & T (\,$^\circ$C)\\
+\midrule
+2024-04-10 & 0 & Control & \texttt{m0001} & 10:52 & 3 & 780 & 15.7\\
+2024-04-10 & 0 (antes) & Gasolina & \texttt{g0001} & 10:54 & 3 & 786 & 15.8\\
+2024-04-10 & 0 (antes) & Thinner & \texttt{d0001} & 10:58 & 3 & 793 & 15.8\\
+2024-04-10 & 0 (antes) & Aceite & \texttt{a0001} & 11:01 & 4 & 798 & 15.9\\
+2024-04-10 & 0 & Gasolina & \texttt{g0005} & 11:09 & 14 & 810 & 16.1\\
+2024-04-10 & 0 & Thinner & \texttt{d0005} & 11:16 & 22 & 819 & 16.2\\
+2024-04-10 & 0 & Aceite & \texttt{a0005} & 11:21 & 27 & 825 & 16.3\\
+2024-04-11 & 1 & Control & \texttt{m0005} & 10:23 & 1 & 712 & 18.3\\
+2024-04-11 & 1 & Gasolina & \texttt{g0009} & 10:28 & 0 & 723 & 18.4\\
+2024-04-11 & 1 & Thinner & \texttt{d0009} & 10:32 & 0 & 732 & 18.5\\
+2024-04-11 & 1 & Aceite & \texttt{a0009} & 10:36 & 0 & 740 & 18.6\\
+2024-04-12 & 2 & Control & \texttt{m0009} & 10:16 & 0 & 717 & 19.1\\
+2024-04-12 & 2 & Gasolina & \texttt{g0013} & 10:25 & 0 & 739 & 19.4\\
+2024-04-12 & 2 & Thinner & \texttt{d0013} & 10:30 & 0 & 750 & 19.6\\
+2024-04-12 & 2 & Aceite & \texttt{a0013} & 10:40 & 0 & 772 & 19.9\\
+2024-04-14 & 4 & Control & \texttt{m0013} & 10:27 & 12 & 755 & 22.7\\
+2024-04-14 & 4 & Gasolina & \texttt{g0017} & 10:33 & 14 & 767 & 22.9\\
+2024-04-14 & 4 & Thinner & \texttt{d0017} & 10:37 & 15 & 778 & 23.1\\
+2024-04-14 & 4 & Aceite & \texttt{a0017} & 10:41 & 16 & 786 & 23.2\\
+2024-04-15 & 5 & Control & \texttt{m0017} & 11:00 & 15 & 804 & 25.1\\
+2024-04-15 & 5 & Gasolina & \texttt{g0021} & 11:08 & 16 & 807 & 25.3\\
+2024-04-15 & 5 & Thinner & \texttt{d0021} & 11:11 & 17 & 809 & 25.3\\
+2024-04-15 & 5 & Aceite & \texttt{a0021} & 11:17 & 18 & 811 & 25.4\\
+2024-04-16 & 6 & Control & \texttt{m0021} & 10:47 & 0 & 792 & 23.9\\
+2024-04-16 & 6 & Gasolina & \texttt{g0025} & 10:50 & 0 & 799 & 24.0\\
+2024-04-16 & 6 & Thinner & \texttt{d0025} & 10:54 & 0 & 809 & 24.1\\
+2024-04-16 & 6 & Aceite & \texttt{a0025} & 10:58 & 0 & 816 & 24.2\\
+2024-04-17 & 7 & Control & \texttt{m0025} & 10:31 & 15 & 759 & 19.1\\
+2024-04-17 & 7 & Gasolina & \texttt{g0029} & 10:37 & 16 & 772 & 19.3\\
+2024-04-17 & 7 & Thinner & \texttt{d0029} & 10:42 & 16 & 782 & 19.5\\
+2024-04-17 & 7 & Aceite & \texttt{a0029} & 10:47 & 16 & 793 & 19.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Selección de bandas}
+Solo 13 de las 20 bandas (526--905\nm) tienen en la cabecera una ganancia radiométrica y un FWHM de fábrica; en
+las siete restantes (nominales 400--495\nm y 937--1000\nm, incluida la primera banda, etiquetada como 1000\nm)
+ambos campos valen cero. La correlación por pares de las imágenes crudas muestra que estas siete capas son copias
+de la misma imagen ($r\geq0.996$) y no aportan información espectral independiente (Fig.~\ref{fig:qc}a). La
+banda de 526\nm presenta una anomalía de adquisición en 21 de los 31 cubos registrados a 10\ms: sus números
+digitales (DN) sobre el césped duplican aproximadamente los de 558\nm, mientras que en los demás cubos y
+exposiciones la razón es 0.5--1.2 (Fig.~\ref{fig:qc}c). Por ello, los productos derivados usan las 12 bandas
+entre 557.9 y 905.3\nm; los cubos originales se publican sin cambios con las 20 bandas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_sensor_qc}
+\caption{\textbf{Control de calidad del sensor.} \textbf{a}, Correlación entre las 20 capas del cubo
+\texttt{m0001} en el orden del archivo; el recuadro naranja encierra las 13 bandas con calibración de fábrica,
+mientras que las siete capas restantes son copias de la misma imagen. \textbf{b}, Porcentaje de píxeles saturados
+del panel blanco por exposición y banda (media de todos los cubos); solo se imprimen los valores intermedios.
+\textbf{c}, Razón entre el número digital mediano del césped a 526 y a 558\nm para cada cubo; los puntos rojos
+marcan los 21 cubos de 10\ms con la anomalía de 526\nm.}
+\label{fig:qc}
+\end{figure}
+
+\subsection*{Detección del panel de referencia y de la bandeja}
+El panel blanco se localizó automáticamente en cada cubo en la banda de 905\nm, la única en la que nunca se
+satura, buscando en la ventana superior izquierda de la imagen (filas 0--329, columnas 0--219) el cuadrado
+brillante de unos 110 píxeles de lado y bajando el umbral de brillo del 100\,\% al 60\,\% del máximo de la ventana
+hasta encontrar una región del tamaño esperado. Los paneles detectados miden entre 99--116 y 72--110 píxeles. Para
+cada banda y exposición se registraron la media, la desviación estándar y la fracción de píxeles saturados
+(DN\,=\,65\,535) del panel. La bandeja se segmentó en la banda de 558\nm del cubo de 10\ms como la región oscura
+por debajo de 0.55 veces el percentil 99 de la imagen (el plástico negro contrasta con el pavimento claro), y su
+rectángulo envolvente se reutilizó en las otras tres exposiciones de la misma sesión. También se extrajo para cada
+cubo un anillo de píxeles del borde plástico, entre el césped y el exterior de la bandeja.
+
+\subsection*{Calibración de reflectancia relativa}
+A 10\ms el panel se satura en todas las bandas hasta 716\nm y parcialmente a 747\nm (Fig.~\ref{fig:qc}b), y con
+exposiciones más largas en un número creciente de bandas NIR, por lo que no fue posible una calibración de campo
+plano convencional con el panel en todo el espectro. No se registró referencia oscura. Por ello calculamos una
+reflectancia relativa $R$ para los cubos de 10\ms con un esquema híbrido (método A). En las bandas NIR, donde el
+panel no se satura (778.9--905.3\nm), $R_b = \mathrm{DN}_b / \overline{P}_b$, donde $\overline{P}_b$ es el DN medio
+del panel en la banda $b$ y la reflectancia del panel se toma igual a 1 (el Spectralon refleja cerca del
+99\,\% de la luz incidente en este rango; no se disponía de valores certificados por banda). En las bandas
+visibles y del borde rojo (557.9--747.4\nm) se usó el borde plástico de la bandeja como referencia gris
+secundaria: $R_b = \mathrm{DN}_b / \overline{K}_b \cdot \rho_K$, donde $\overline{K}_b$ es el DN mediano del borde
+y $\rho_K$ su reflectancia, estimada como la mediana de $\overline{K}_b/\overline{P}_b$ en 778.9--842.1\nm y
+supuesta espectralmente plana. Esta elección sigue la lógica del método de la línea empírica con un blanco
+secundario de reflectancia relativa conocida\cite{smith1999}.
+
+Los bordes negros de las tres bandejas tratadas son casi neutros espectralmente, pero el borde terracota de la
+bandeja de control refleja relativamente menos en el visible que en el NIR, por lo que usarlo como referencia
+plana sobreestimaría la reflectancia visible del control (en un factor de 1.8 aproximadamente a 558\nm). Por eso,
+en los cubos de control multiplicamos $\rho_K$ por una forma espectral relativa $f(b)$ del borde terracota,
+estimada transfiriendo la calibración desde el borde negro de una bandeja tratada $k$ fotografiada pocos minutos
+después el mismo día:
+$f(b) \propto (\overline{K}^{m}_b/\overline{K}^{k}_b)\,(\overline{P}^{k}/\overline{P}^{m})_{\mathrm{NIR}}\,\rho_K^{k}$,
+donde la razón de niveles de iluminación se toma de las bandas no saturadas del panel (810--905\nm) y $f$ se
+normaliza a 1 en 779--842\nm. En el NIR, donde la reflectancia del borde se puede medir directamente contra el
+panel, esta transferencia reprodujo la medición directa con un error menor del 2.2\,\% en los 24 pares de cubos de
+control y tratados registrados el mismo día. Se aplicó a todos los cubos de control la forma mediana de los 24
+pares (0.55 a 558\nm, 0.80 a 653\nm y 1.00 a 747\nm; coeficiente de variación entre pares del 2--16\,\%). Los
+cubos de 15 y 20\ms se calibraron con una variante (método A$'$) en la que el borde es la referencia en todas las
+bandas y su reflectancia por banda $\rho_K(b)$ se toma del cubo de 10\ms de la misma sesión, registrado un minuto
+antes con la misma iluminación. Los cubos de 25\ms no se calibraron porque hasta el 22\,\% de los píxeles de
+césped se saturan en algunas bandas (Tabla~\ref{tab:bands}).
+
+Se prefirió el método A tras compararlo con dos alternativas que evitan las bandas visibles del panel: la
+reflectancia solo en el NIR y valores tipo radiancia (DN multiplicado por la ganancia de la cabecera)
+normalizados por píxel con la variable normal estándar (SNV)\cite{barnes1989}; las tres versiones de los píxeles
+muestreados se incluyen en la publicación para que los usuarios puedan repetir la comparación.
+
+\subsection*{Índices de vegetación y máscaras del área dañada}
+Para cada cubo calibrado de 10\ms calculamos el índice de vegetación de diferencia normalizada,
+$\mathrm{NDVI} = (R_{842}-R_{653})/(R_{842}+R_{653})$\cite{rouse1974}, y el índice de diferencia normalizada del
+borde rojo, $\mathrm{NDRE} = (R_{842}-R_{716})/(R_{842}+R_{716})$\cite{gitelson1994}. La máscara del área dañada
+de cada cubo se obtuvo suavizando el mapa de NDVI con una media móvil de 51\,$\times$\,51 píxeles y marcando como
+dañados los píxeles cuyo NDVI suavizado queda por debajo del percentil 1 del NDVI suavizado de la \emph{misma
+bandeja antes de la contaminación} (para la bandeja de control, su imagen del día 0). Solo se evaluó el interior
+de la bandeja, a 40 píxeles del borde, para excluir la sombra del borde. D.R.-L. revisó las máscaras una por una
+frente a las composiciones en falso color y los mapas de NDVI y NDRE, y se aceptaron sin edición manual
+(Fig.~\ref{fig:mosaic}). Como el NDVI responde al daño de la vegetación y no a la presencia del líquido, las
+máscaras no marcan la mancha húmeda que dejan la gasolina y el thinner los días 0 y 1, visible en el falso color
+antes de que el césped pierda clorofila. Para esos cuatro cubos se entrega además la zona de aplicación, un
+círculo de 110 píxeles de radio (unos 3.9\,cm) centrado en la bandeja, que los usuarios pueden adoptar como
+etiqueta de contaminación en los dos primeros días.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_mosaic_masks}
+\caption{\textbf{Imágenes calibradas en falso color y máscaras del área dañada.} Composiciones de reflectancia
+relativa (653/558/590\nm, método A, 10\ms) de las cuatro bandejas antes de la contaminación y en cada día de
+adquisición, con el contorno de la máscara en amarillo. Las máscaras marcan los píxeles cuyo NDVI suavizado
+queda por debajo del percentil 1 de la misma bandeja antes de la contaminación. Los contornos rectos en las
+bandejas de gasolina y thinner en los últimos días son el límite del interior evaluado, a 40 píxeles del borde,
+cuando todo el interior queda enmascarado.}
+\label{fig:mosaic}
+\end{figure}
+
+\subsection*{Tablas de píxeles y cubos reducidos}
+Para facilitar análisis rápidos sin leer los cubos completos, muestreamos 3000 píxeles (semilla aleatoria 42) por
+cubo en la zona de aplicación, en cuatro cuadrados de 90\,$\times$\,90 píxeles en las esquinas de la bandeja y en
+el borde, además de una ventana de 21\,$\times$\,21 píxeles centrada en el panel, para los 124 cubos. Las muestras
+de 10\ms se entregan como tablas en las tres calibraciones. Además, los cubos de reflectancia de los métodos A y
+A$'$ de 10, 15 y 20\ms se promediaron en bloques de 4\,$\times$\,4 píxeles sin solapamiento y se guardaron junto
+con la máscara, el interior de la bandeja y la zona de aplicación a la misma resolución.
+
+\subsection*{Ética}
+El estudio no involucró personas, animales ni especies protegidas. El césped y el sustrato contaminados se
+entregaron al servicio de mantenimiento de la universidad para su eliminación como residuos peligrosos.
+
+% ---------------------------------------------------------------------
+\section*{Registros de datos}
+
+El dataset está disponible en Zenodo bajo licencia CC BY 4.0\cite{hshd2026}. Los cubos crudos se publicaron
+primero en IEEE DataPort\cite{hshd2024}, donde la descarga requiere una cuenta del IEEE; el registro de Zenodo los
+contiene sin cambios para que sea de acceso abierto y autosuficiente. El registro tiene 19 archivos (6.0\,GB;
+Tabla~\ref{tab:records}), con sumas de verificación MD5 en \texttt{checksums\_md5.txt}. Los identificadores de los
+cubos combinan la letra del tratamiento con un contador de cuatro dígitos (por ejemplo \texttt{g0005}); dentro
+de cada tratamiento, los cubos de una sesión son consecutivos y están ordenados por exposición (10, 15, 20 y
+25\ms), de modo que los cubos de 10\ms son \texttt{x0001}, \texttt{x0005}, \texttt{x0009}, etc. La bandeja de
+control no tiene sesión previa a la contaminación, por lo que \texttt{m0001} es el día 0 y
+\texttt{m0025}--\texttt{m0028} el día 7; en las bandejas tratadas, \texttt{x0001}--\texttt{x0004} son la sesión
+previa a la contaminación y \texttt{x0029}--\texttt{x0032} el día 7.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Contenido del registro de datos.}}
+\label{tab:records}
+\begin{tabularx}{\textwidth}{llXr}
+\toprule
+Archivo & Formato & Contenido & Tamaño\\
+\midrule
+\texttt{raw\_*.zip} (4) & ENVI (\texttt{.hdr}+\texttt{.dat}) & 124 cubos originales, 20 bandas, uint16 & 5.2\,GB\\
+\texttt{reflectance\_10ms\_envi.zip} & ENVI & 31 cubos calibrados de la bandeja, 12 bandas, float32 & 646\,MB\\
+\texttt{indices\_10ms\_envi.zip} & ENVI & NDVI y NDRE & 114\,MB\\
+\texttt{masks\_10ms\_envi.zip} & ENVI & área dañada y zona de aplicación & 0.5\,MB\\
+\texttt{reduced\_4x4.zip} & NPZ & cubos promediados 4\,$\times$\,4, 10/15/20\ms, con máscaras & 93\,MB\\
+\texttt{pixel\_tables.zip} & CSV (gzip) & píxeles muestreados, tres calibraciones & 19\,MB\\
+10 archivos \texttt{.csv}/\texttt{.md}/\texttt{.txt} & texto & catálogo, control de calidad, regiones, forma del borde, tablas, condiciones ERA5, README, licencia, sumas de verificación & $<$1\,MB\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{\texttt{raw\_control.zip}, \texttt{raw\_gasoline.zip}, \texttt{raw\_thinner.zip},
+  \texttt{raw\_motor\_oil.zip}}: los 124 pares ENVI originales (cabecera de texto \texttt{.hdr} y binario
+  \texttt{.dat}, secuencial por bandas, 20\,$\times$\,1024\,$\times$\,1024, \texttt{uint16} big-endian, 40\,MiB cada
+  uno). El orden de las bandas sigue el campo \texttt{wavelength} de la cabecera, cuya primera entrada es la capa de
+  1000\nm.
+  \item \textbf{\texttt{catalogue.csv}}: una fila por cubo con identificador, tratamiento, día tras la
+  contaminación, fecha, número de sesión en el día, estado (\texttt{control}, \texttt{pre\_contamination},
+  \texttt{contaminated}), hora de adquisición (UTC), tiempo de exposición, nombre del archivo crudo y el archivo
+  comprimido que lo contiene.
+  \item \textbf{\texttt{qc\_saturation.csv}}: una fila por cubo y banda calibrada con la posición y el tamaño del
+  panel, su media, desviación estándar y fracción saturada, el DN mediano y la fracción saturada del césped, la
+  ganancia de la cabecera y una marca para los cubos con la anomalía de 526\nm.
+  \item \textbf{\texttt{regions.csv}}: rectángulo envolvente y centro de la bandeja, centro del panel y número de
+  píxeles del borde.
+  \item \textbf{\texttt{rim\_shape\_control.csv}}: forma espectral relativa del borde terracota de la bandeja de
+  control estimada con cada par de cubos de control y tratados, y la mediana aplicada en la calibración.
+  \item \textbf{\texttt{reflectance\_10ms\_envi.zip}}: 31 cubos de reflectancia relativa (método A) de la bandeja
+  (ENVI, \texttt{float32}, 12 bandas, unos 920\,$\times$\,910 píxeles). Cada cabecera indica el cubo de origen, los
+  centros de banda y el FWHM, y la posición del recorte en la imagen original (\texttt{x start}, \texttt{y start}).
+  \item \textbf{\texttt{indices\_10ms\_envi.zip}}: NDVI y NDRE de cada cubo de 10\ms (ENVI, \texttt{float32}).
+  \item \textbf{\texttt{masks\_10ms\_envi.zip}}: para cada cubo de 10\ms, la máscara del área dañada (banda 1) y la
+  zona de aplicación (banda 2) (ENVI, \texttt{uint8}); la cabecera registra el umbral usado.
+  \item \textbf{\texttt{reduced\_4x4.zip}}: cubos de reflectancia promediados en bloques de 4\,$\times$\,4 para
+  10, 15 y 20\ms con la máscara, el interior de la bandeja y la zona de aplicación alineados (NumPy \texttt{.npz}).
+  \item \textbf{\texttt{pixel\_tables.zip}}: tablas de píxeles muestreados de los cubos de 10\ms en las tres
+  calibraciones (método A, solo NIR y SNV), una fila por píxel con cubo, tratamiento, estado, día, región, posición
+  y valores calibrados, más una marca de saturación (CSV comprimido con gzip).
+  \item \textbf{\texttt{masked\_area.csv}}, \textbf{\texttt{median\_spectra\_by\_exposure.csv}}: área enmascarada y
+  NDVI mediano por cubo, y espectros medianos por tratamiento, día y exposición.
+  \item \textbf{\texttt{session\_conditions\_era5.csv}}: nubosidad, irradiancia de onda corta y temperatura del
+  aire de ERA5 en el momento de cada cubo de 10\ms (Tabla~\ref{tab:meteo}).
+  \item \textbf{\texttt{README.md}}, \textbf{\texttt{LICENSE.txt}}: descripción del registro y licencia.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section*{Validación técnica}
+
+\subsection*{Integridad del sensor y de los archivos}
+Los 124 archivos se leyeron con las dimensiones, el tipo de dato y el orden de bytes declarados en sus cabeceras,
+y las horas de adquisición, los tiempos de integración y las posiciones GNSS de las cabeceras concuerdan con el
+plan de sesiones (Fig.~\ref{fig:design}d; todas las posiciones a pocos metros entre sí). La ganancia de la
+cabecera es inversamente proporcional al tiempo de exposición (por ejemplo, 0.00208 a 10\ms y 0.00083 a 25\ms en
+526\nm), como se espera del software de la cámara. Las siete capas sin calibrar se identificaron como duplicadas y
+se marcó la anomalía de 526\nm (Fig.~\ref{fig:qc}a,c); ambas cosas quedan documentadas en
+\texttt{qc\_saturation.csv} para que los usuarios puedan excluirlas.
+
+\subsection*{Saturación}
+La Tabla~\ref{tab:bands} y la Fig.~\ref{fig:qc}b muestran la fracción saturada del panel y del césped. A 10\ms el
+panel se satura en 526--716\nm (99--100\,\% de sus píxeles) y en el 28\,\% de sus píxeles a 747\nm, pero nunca en
+779--905\nm; a 15\ms la saturación llega hasta 779\nm, a 20\ms hasta 874\nm y a 25\ms afecta a todas las bandas
+salvo 905\nm. El césped se mantiene sin saturar en al menos el 97\,\% de los píxeles de cada banda entre 10 y
+20\ms, mientras que a 25\ms hasta el 22\,\% de sus píxeles se satura a 747\nm. A 10\ms la señal mediana del césped
+ocupa entre el 6.5\,\% y el 24\,\% del rango de 16 bits según la banda, y a 20\ms entre el 13\,\% y el 47\,\%.
+
+\subsection*{Consistencia radiométrica}
+Antes de la contaminación, las tres bandejas tratadas tienen espectros muy parecidos (Fig.~\ref{fig:exposure}a--c):
+en toda la bandeja, la reflectancia mediana es 0.15 a 558\nm, cerca de 0.08 en el mínimo del rojo y 0.31--0.36 en
+la meseta NIR, la forma esperada para un dosel de césped sano. La bandeja de control el día 0 muestra la misma
+forma (0.14 a 558\nm, 0.10 en el rojo y 0.31--0.34 en el NIR) una vez considerado su borde terracota; sin esa
+corrección, su reflectancia visible se sobreestimaba en un factor de 1.8 aproximadamente, un error que esta
+publicación elimina. Su NDVI mediano el día 0 (0.56) es algo menor que el de las bandejas tratadas antes de la
+contaminación (0.61--0.62). La reflectancia obtenida a 15 y 20\ms con el método A$'$ coincide con la de 10\ms con
+una diferencia absoluta mediana del 3--5\,\% y del 3--6\,\% entre bandas, respectivamente, antes y después de la
+contaminación (Fig.~\ref{fig:exposure}), lo que muestra que la transferencia de la calibración mediante el borde
+es estable dentro de una sesión.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig6_exposure_consistency}
+\caption{\textbf{Consistencia de la calibración entre exposiciones.} Reflectancia relativa mediana de las
+bandejas tratadas antes de la contaminación (\textbf{a}--\textbf{c}) y en los días 5--7 (\textbf{d}--\textbf{f}),
+calculada con los cubos de 10\ms (método A) y con los de 15 y 20\ms de las mismas sesiones (método A$'$).}
+\label{fig:exposure}
+\end{figure}
+
+\subsection*{Respuesta espectral esperada ante la contaminación}
+La Figura~\ref{fig:spectra} muestra el espectro mediano de la zona de aplicación de cada bandeja en cada día. El
+control mantiene la forma típica de la vegetación durante toda la semana, con cambios diarios de la meseta NIR
+(hasta $-15$\,\% a 842\nm) y de la reflectancia en el rojo (hasta $-32$\,\% a 653\nm) respecto al día 0. El
+aceite de motor reduce la reflectancia en todas las bandas entre un 40 y un 90\,\% desde la primera imagen tras la
+aplicación, lo que concuerda con una película opaca sobre las hojas. La gasolina y el thinner primero reducen la
+meseta NIR y luego aumentan la reflectancia en el rojo y aplanan el borde rojo, signos de pérdida de clorofila y
+deshidratación del tejido que suelen asociarse al estrés de la vegetación\cite{horler1983,smith2004}. Estas
+respuestas tienen la dirección y la magnitud esperadas, lo que respalda la validez de la calibración.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_spectra_by_day}
+\caption{\textbf{Respuesta espectral en el tiempo.} Reflectancia relativa mediana (método A, 10\ms) de los
+píxeles muestreados en la zona de aplicación de cada bandeja, antes de la contaminación (gris discontinuo) y en
+cada día posterior (azul, de claro a oscuro). Las bandas sombreadas muestran el rango intercuartílico en los
+días 0 y 7.}
+\label{fig:spectra}
+\end{figure}
+
+\subsection*{Máscaras del área dañada}
+En la bandeja de control las máscaras cubren como máximo el 1.4\,\% del interior de la bandeja en cualquier día
+(Tabla~\ref{tab:area} y Fig.~\ref{fig:area}a), lo que acota la tasa de falsos positivos del criterio. En las
+bandejas tratadas el área enmascarada crece con el tiempo, de acuerdo con el daño visible en el falso color
+(Fig.~\ref{fig:mosaic}): la máscara del aceite delimita la película oscura desde el día 0, mientras que las de
+gasolina y thinner se mantienen casi en cero los días 0--1 y luego se extienden desde el centro y los bordes hasta
+cubrir toda la bandeja el día 7. El NDVI mediano de cada bandeja sigue el mismo patrón (Fig.~\ref{fig:area}b). Las
+máscaras se revisaron visualmente en los 31 cubos y se aceptaron sin correcciones; quedan pequeños falsos
+positivos en las esquinas de la bandeja.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Área enmascarada} (porcentaje del interior evaluado de la bandeja) y NDVI mediano por bandeja y día.}
+\label{tab:area}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Bandeja & Antes & Día 0 & Día 1 & Día 2 & Día 4 & Día 5 & Día 6 & Día 7\\
+\midrule
+Control & -- & 1.0 & 0.2 & 0.4 & 1.4 & 0.2 & 0.1 & 0.5\\
+Gasolina & 1.0 & 1.5 & 1.7 & 17.3 & 77.3 & 78.1 & 91.1 & 100.0\\
+Thinner & 1.0 & 1.2 & 2.1 & 59.0 & 89.2 & 90.5 & 99.4 & 100.0\\
+Aceite de motor & 1.0 & 27.5 & 36.5 & 39.2 & 48.0 & 45.1 & 60.2 & 52.8\\
+\midrule
+\multicolumn{9}{l}{\emph{NDVI mediano}}\\
+Control & -- & 0.56 & 0.61 & 0.63 & 0.58 & 0.62 & 0.61 & 0.55\\
+Gasolina & 0.62 & 0.62 & 0.54 & 0.43 & 0.32 & 0.33 & 0.30 & 0.23\\
+Thinner & 0.61 & 0.62 & 0.52 & 0.38 & 0.31 & 0.30 & 0.26 & 0.22\\
+Aceite de motor & 0.62 & 0.49 & 0.40 & 0.39 & 0.34 & 0.35 & 0.29 & 0.31\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize El 1\,\% antes de la contaminación es el umbral por construcción (percentil 1).
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig5_area_ndvi}
+\caption{\textbf{Evolución de las máscaras y del índice de vegetación.} \textbf{a}, Área cubierta por la máscara
+como porcentaje del interior evaluado de la bandeja. \textbf{b}, NDVI mediano del interior de la bandeja. Los rombos
+vacíos muestran las bandejas tratadas antes de la contaminación.}
+\label{fig:area}
+\end{figure}
+
+\subsection*{Separabilidad de las clases}
+Como comprobación indicativa de que las etiquetas se pueden aprender a partir de los espectros calibrados, un
+análisis discriminante lineal y un bosque aleatorio\cite{pedregosa2011} entrenados con 2500 píxeles por cubo (12
+reflectancias y sus 11 diferencias entre bandas contiguas) y evaluados con validación cruzada dejando un día fuera
+alcanzaron una exactitud balanceada de 0.76 y 0.79, respectivamente, en el problema de cuatro clases (control,
+gasolina, thinner y aceite de motor; nivel de azar 0.25). Estas cifras son una línea base, no un modelo
+optimizado.
+
+% ---------------------------------------------------------------------
+\section*{Notas de uso}
+
+\begin{itemize}
+  \item \textbf{Bandas.} De los cubos crudos, usar las capas con índice 5--17 contando desde 0 (526--905\nm) y
+  excluir la banda de 526\nm en los cubos de 10\ms marcados como anómalos en \texttt{qc\_saturation.csv}. Las otras
+  siete capas son duplicadas.
+  \item \textbf{Bandeja de control.} La bandeja de control tiene el borde terracota, a diferencia de los bordes
+  negros de las bandejas tratadas. Sus cubos de reflectancia incluyen la corrección del borde descrita en Métodos;
+  quien recalibre los cubos crudos usando el borde como referencia gris debe aplicar la misma corrección
+  (\texttt{rim\_shape\_control.csv}).
+  \item \textbf{La reflectancia es relativa.} No se registró referencia oscura y la reflectancia del panel se
+  supuso igual a 1. Las comparaciones absolutas con otros sensores deben tomarse con cautela; los cocientes entre
+  bandas y los índices se ven menos afectados.
+  \item \textbf{Una bandeja por tratamiento.} Cada producto se aplicó a una sola bandeja, por lo que las
+  propiedades propias de cada bandeja (densidad del césped, suelo, posición) se confunden con el tratamiento.
+  Recomendamos comparar cada bandeja con su propia imagen previa a la contaminación y evitar las divisiones
+  aleatorias de píxeles dentro de un cubo, que inflan la exactitud porque los píxeles vecinos están
+  correlacionados; son preferibles las divisiones dejando un día o una sesión fuera.
+  \item \textbf{Iluminación.} Las imágenes se tomaron al aire libre con luz natural. Las sesiones se limitaron al
+  final de la mañana con cielo despejado o casi despejado, pero la elevación solar y la irradiancia variaron entre
+  sesiones (cerca de $\pm$7\,\% alrededor de la media, según ERA5); la calibración por cubo con el panel y el borde
+  compensa la mayor parte de esta variación. No hubo mediciones meteorológicas propias en el lugar y no llovió
+  durante el experimento. Tampoco se registró si las bandejas se regaron.
+  \item \textbf{Etiquetas.} Las máscaras indican daño en la vegetación. En los dos primeros días tras la
+  aplicación de gasolina y thinner, usar la zona de aplicación como región contaminada.
+  \item \textbf{Lectura de los archivos.} Los archivos ENVI se abren con el software habitual de teledetección o
+  en Python con NumPy como un arreglo mapeado en memoria de tipo \texttt{uint16} big-endian y forma
+  (20,\,1024,\,1024); los scripts del repositorio de código incluyen funciones de lectura.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section*{Disponibilidad de los datos}
+Todos los datos descritos están disponibles en abierto en Zenodo
+(\url{https://doi.org/10.5281/zenodo.24758946})\cite{hshd2026} bajo licencia CC BY 4.0. Los cubos crudos
+originales también están disponibles para los miembros del IEEE en IEEE DataPort
+(\url{https://doi.org/10.21227/4etm-h961})\cite{hshd2024}.
+
+\section*{Disponibilidad del código}
+\sloppy
+El código en Python usado para leer, depurar, calibrar y muestrear los cubos, calcular los índices y las máscaras
+y producir las figuras está disponible en \url{https://github.com/drrivas18/hshd-turfgrass} bajo licencia MIT y
+archivado en Zenodo (versión 1.0.0, \url{https://doi.org/10.5281/zenodo.24760345})\cite{hshdcode2026}. Requiere
+Python 3.10 o posterior con NumPy, pandas, scikit-learn y Matplotlib. Los scripts se ejecutan en el orden indicado
+en el README del repositorio (\texttt{qc\_saturacion.py}, \texttt{extraer\_muestras.py},
+\texttt{forma\_borde\_control.py}, \texttt{construir\_datasets.py}, \texttt{calibrar\_cubos.py},
+\texttt{mapas\_indices.py}, \texttt{mascaras\_auto.py}, \texttt{reducir\_cubos.py},
+\texttt{calibrar\_exposiciones.py}, \texttt{exportar\_envi.py} y \texttt{preparar\_release.py}); un script aparte
+reproduce las figuras de este artículo.
+
+% ---------------------------------------------------------------------
+\bibliographystyle{naturemag}
+\bibliography{refs}
+
+\section*{Contribuciones de los autores}
+D.R.-L.: conceptualización, metodología, software, análisis formal, curación de datos, redacción del borrador
+original, supervisión. C.H.-O.: conceptualización, investigación (adquisición de datos), recursos. F.C.-A.:
+software y recursos (alojamiento en la nube y conectividad del servicio de adquisición de imágenes). C.B.:
+metodología (diseño experimental), supervisión. J.L.M.-S.: recursos (cámara y sitio experimental), investigación.
+J.B.-R.: recursos, supervisión. R.G.-L.: análisis formal, redacción del borrador original (estado del arte).
+M.A.-V.: software (desarrollo de algoritmos), análisis formal. V.B.-N.: metodología y análisis formal (modelos
+estadísticos y de ajuste). G.V.-O.: análisis formal (analítica de datos). Todos los autores revisaron y editaron
+el manuscrito y aprobaron la versión final.
+
+\section*{Conflicto de intereses}
+Los autores declaran no tener conflictos de intereses.
+
+\section*{Agradecimientos}
+Agradecemos a los proyectos «Arquitectura Hardware para Clasificación de Reacciones Químicas con Firmas
+Hiperespectrales» (Universidad Don Bosco, El Salvador, 2024), ESPE-PIJ-08-2022 y ESPE-PIS-09-2022 (Universidad de
+las Fuerzas Armadas -- ESPE), UNACH Conv-2022-05 (Universidad Nacional de Chimborazo) y SISMO-ROSAS (Universidad
+Politécnica Salesiana) por su apoyo.
+
+\section*{Financiamiento}
+Este trabajo fue financiado por el proyecto IEEE AURORA-IoT (ESPE-PIE-08-2026) y por la red temática CYTED
+REDTPI4.0 (320RT0006).
+
+\end{document}

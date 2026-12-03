@@ -3,22 +3,70 @@
   "upload_type": "software",
   "description": "Python code to read, screen, calibrate and sample the HSHD v2 hyperspectral cubes (Senop HSC-2) of turfgrass contaminated with gasoline, paint thinner and motor oil; to compute vegetation indices and masks of the damaged area; to export the data release; and to reproduce the figures of the associated data descriptor. Data: https://doi.org/10.5281/zenodo.24758946",
   "creators": [
-    {"name": "Rivas-Lalaleo, David", "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"},
-    {"name": "Hernández-Orellana, Carlos", "affiliation": "Instituto de Investigación e Innovación en Electrónica, Universidad Don Bosco, Soyapango, El Salvador"},
-    {"name": "Caicedo-Altamirano, Fernando", "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"},
-    {"name": "Bran, Carlos", "affiliation": "Instituto de Investigación e Innovación en Electrónica, Universidad Don Bosco, Soyapango, El Salvador"},
-    {"name": "Serrano-Mira, José Luis", "affiliation": "Universidad de Castilla-La Mancha, Ciudad Real, Spain"},
-    {"name": "Barba-Romero, Jesús", "affiliation": "Universidad de Castilla-La Mancha, Ciudad Real, Spain"},
-    {"name": "Granizo-López, Rosa", "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"},
-    {"name": "Alvarez-Veintimilla, Marcelo", "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"},
-    {"name": "Bautista-Naranjo, Victor", "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"},
-    {"name": "Vayas-Ortega, Germania", "affiliation": "Universidad Indoamérica, Ambato, Ecuador"}
+    {
+      "name": "Rivas-Lalaleo, David",
+      "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"
+    },
+    {
+      "name": "Hernández-Orellana, Carlos",
+      "affiliation": "Instituto de Investigación e Innovación en Electrónica, Universidad Don Bosco, Soyapango, El Salvador"
+    },
+    {
+      "name": "Caicedo-Altamirano, Fernando",
+      "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"
+    },
+    {
+      "name": "Bran, Carlos",
+      "affiliation": "Instituto de Investigación e Innovación en Electrónica, Universidad Don Bosco, Soyapango, El Salvador"
+    },
+    {
+      "name": "Mira-Serrano, José Luis",
+      "affiliation": "Universidad de Castilla-La Mancha, Ciudad Real, Spain"
+    },
+    {
+      "name": "Barba-Romero, Jesús",
+      "affiliation": "Universidad de Castilla-La Mancha, Ciudad Real, Spain"
+    },
+    {
+      "name": "Granizo-López, Rosa",
+      "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"
+    },
+    {
+      "name": "Alvarez-Veintimilla, Marcelo",
+      "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"
+    },
+    {
+      "name": "Bautista-Naranjo, Victor",
+      "affiliation": "Universidad de las Fuerzas Armadas - ESPE, Sangolquí, Ecuador"
+    },
+    {
+      "name": "Vayas-Ortega, Germania",
+      "affiliation": "Centro de Investigación Empresa Sociedad y Tecnología (ESTec), Facultad de Ciencias Económicas, Administrativas y Negocios, Universidad Tecnológica Indoamérica, Ambato, Ecuador"
+    }
   ],
   "license": "MIT",
-  "keywords": ["hyperspectral imaging", "hydrocarbon contamination", "turfgrass", "vegetation stress", "reflectance calibration", "Senop HSC-2", "Python"],
+  "keywords": [
+    "hyperspectral imaging",
+    "hydrocarbon contamination",
+    "turfgrass",
+    "vegetation stress",
+    "reflectance calibration",
+    "Senop HSC-2",
+    "Python"
+  ],
   "related_identifiers": [
-    {"identifier": "10.5281/zenodo.24758946", "relation": "isSupplementTo", "scheme": "doi", "resource_type": "dataset"},
-    {"identifier": "10.21227/4etm-h961", "relation": "references", "scheme": "doi", "resource_type": "dataset"}
+    {
+      "identifier": "10.5281/zenodo.24758946",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.21227/4etm-h961",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
   ],
   "grants": [],
   "notes": "Funded by the IEEE AURORA-IoT project (ESPE-PIE-08-2026) and the CYTED thematic network REDTPI4.0 (320RT0006)."

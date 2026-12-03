@@ -33,8 +33,8 @@
 \newif\ifverificar \verificartrue
 \newcommand{\verif}[1]{\ifverificar\textcolor{red}{[#1]}\fi}
 \usepackage{xspace}
-\newcommand{\nm}{\,nm\xspace}
-\newcommand{\ms}{\,ms\xspace}
+\newcommand{\nm}{~nm\xspace}
+\newcommand{\ms}{~ms\xspace}
 
 \title{Time-resolved hyperspectral images of turfgrass contaminated with gasoline, paint thinner and motor oil}
 
@@ -42,7 +42,7 @@
 \author[2]{Carlos Hernández-Orellana}
 \author[1]{Fernando Caicedo-Altamirano}
 \author[2]{Carlos Bran}
-\author[3]{José Luis Serrano-Mira}
+\author[3]{José Luis Mira-Serrano}
 \author[3]{Jesús Barba-Romero}
 \author[1]{Rosa Granizo-López}
 \author[1]{Marcelo Alvarez-Veintimilla}
@@ -51,7 +51,7 @@
 \affil[1]{Universidad de las Fuerzas Armadas -- ESPE, Sangolquí, Ecuador}
 \affil[2]{Instituto de Investigación e Innovación en Electrónica, Universidad Don Bosco, Soyapango, El Salvador}
 \affil[3]{Universidad de Castilla-La Mancha, Ciudad Real, Spain}
-\affil[4]{Universidad Indoamérica, Ambato, Ecuador}
+\affil[4]{Centro de Investigación Empresa Sociedad y Tecnología (ESTec), Facultad de Ciencias Económicas, Administrativas y Negocios, Universidad Tecnológica Indoamérica, Ambato, Ecuador}
 \date{}
 
 \begin{document}
@@ -63,9 +63,9 @@
 % <=170 palabras, sin URL ni subtitulos, sin resultados cientificos nuevos.
 Hydrocarbon spills on vegetated ground are common in urban, industrial and roadside settings, yet open
 imaging data that follow the vegetation response from the moment of the spill are scarce. We present 124
-hyperspectral image cubes (1024\,$\times$\,1024 pixels, 20 bands between 400 and 1000\nm, 13 of them
+hyperspectral image cubes (1,024\,$\times$\,1,024 pixels, 20 bands between 400 and 1,000\nm, 13 of them
 radiometrically calibrated, 526--905\nm) of four trays of live turfgrass imaged outdoors over seven days.
-One tray was kept clean as a control and the others received 20\,ml of gasoline, paint thinner or used
+One tray was kept clean as a control and the others received 20~ml of gasoline, paint thinner or used
 motor oil. Each of the 31 sessions, including one before contamination for each treated tray, was
 recorded at four exposure times. Besides the original ENVI cubes, the release adds per-cube quality-control
 tables, relative-reflectance cubes derived with a calibration that copes with the saturated white reference,
@@ -132,40 +132,40 @@ when the reference target saturates.
 
 \subsection*{Experimental setup}
 Turfgrass was grown from a commercial seed mixture in which tall fescue (\emph{Festuca arundinacea}
-Schreb.) makes up 70--85\,\% of the seed, sown on a commercial sand-amended lawn substrate, in four plastic
-trays of 30\,$\times$\,30\,$\times$\,5\,cm kept under the same conditions for 15 days\cite{rivas2025ictis}.
+Schreb.) makes up 70--85~\% of the seed, sown on a commercial sand-amended lawn substrate, in four plastic
+trays of 30\,$\times$\,30\,$\times$\,5~cm kept under the same conditions for 15 days\cite{rivas2025ictis}.
 Three trays were black and one, used as the control, had a terracotta-coloured rim (Fig.~\ref{fig:design}a).
 The trays were imaged outdoors under natural sunlight on a terrace of the Ciudad Real campus of the
-University of Castilla-La Mancha (UCLM), Spain (GNSS position recorded by the camera: 38.990\,$^\circ$N,
-3.920\,$^\circ$W). The camera was fixed on a tripod looking straight down from 60\,cm above the grass surface,
+University of Castilla-La Mancha (UCLM), Spain (position recorded by the camera's global navigation satellite system (GNSS) receiver: 38.990$^\circ$N,
+3.920$^\circ$W). The camera was fixed on a tripod looking straight down from 60~cm above the grass surface,
 and the trays were placed beneath it one at a time, so that the viewing geometry was the same for every
-cube (Fig.~\ref{fig:design}a,b). A 5\,$\times$\,5\,cm Spectralon white reference panel was placed on a small
+cube (Fig.~\ref{fig:design}a,b). A 5\,$\times$\,5~cm Spectralon white reference panel was placed on a small
 stand next to the tray so that it appeared in the upper-left corner of every image (Fig.~\ref{fig:design}b,c). At this distance one pixel
-corresponds to about 0.35\,mm on the tray surface (the 30\,cm tray spans 844--854 pixels).
+corresponds to about 0.35~mm on the tray surface (the 30~cm tray spans 844--854 pixels).
 
 \subsection*{Contamination treatments}
 The trays were labelled by treatment: \texttt{m} (clean control), \texttt{g} (unleaded gasoline, 95 octane),
 \texttt{d} (acetone-based paint thinner) and \texttt{a} (used engine oil). On day 0 (10 April 2024) each treated
-tray was first imaged in its clean state. Then 20\,ml of the product, measured with a graduated cup, were poured
-from about 20\,cm above the grass, starting at the centre of the tray and continuing in a circle around it.
+tray was first imaged in its clean state. Then 20~ml of the product, measured with a graduated cup, were poured
+from about 20~cm above the grass, starting at the centre of the tray and continuing in a circle around it.
 Each product was applied only once, after the pre-contamination session of its tray (which ended between 10:58 and
 11:05 UTC) and before its first post-contamination session (11:09, 11:16 and 11:21 UTC for gasoline, thinner and
 motor oil; local time is UTC+2). The trays remained outdoors, uncovered, for the whole experiment and received no further treatment; watering during the experiment was not recorded.
 
 \subsection*{Image acquisition}
 Images were acquired with a Senop HSC-2 snapshot-sequential hyperspectral camera (serial 7002819)
-based on a tunable Fabry--Pérot interferometer\cite{honkavaara2013}. Each cube has 1024\,$\times$\,1024 pixels and
-20 bands whose nominal centres lie between 400 and 1000\nm (Table~\ref{tab:bands}); the bands are recorded one
-after another within about 0.5\,s. A sequence of four cubes with exposure times of 10, 15, 20 and
+based on a tunable Fabry--Pérot interferometer\cite{honkavaara2013}. Each cube has 1,024\,$\times$\,1,024 pixels and
+20 bands whose nominal centres lie between 400 and 1,000\nm (Table~\ref{tab:bands}); the bands are recorded one
+after another within about 0.5~s. A sequence of four cubes with exposure times of 10, 15, 20 and
 25\ms was recorded in each session, in that order, within about 4 min. The control tray was imaged first,
 followed by the gasoline, thinner and motor-oil trays. Sessions took place on days 0, 1, 2, 4, 5, 6 and 7 after
 contamination (no images were taken on day 3) between 10:16 and 11:22 UTC (12:16--13:22 local time)
 (Fig.~\ref{fig:design}d). The week was dry and mostly clear: the Ciudad Real station of the Spanish
-meteorological agency (AEMET), at the same location, recorded 6.0\,mm of precipitation in the whole of April
+meteorological agency (AEMET), at the same location, recorded 6.0~mm of precipitation in the whole of April
 2024\cite{aemet2024}, and the ERA5 reanalysis\cite{hersbach2020} gives no precipitation between 10 and 17 April,
-daily maxima of 20--28\,$^\circ$C, minima of 4--14\,$^\circ$C and 12--13\,h of sunshine per day. At the
-acquisition times, ERA5 total cloud cover was at most 27\,\% and the downwelling short-wave irradiance
-712--825\,W\,m$^{-2}$ (Table~\ref{tab:meteo}; also provided as \texttt{session\_conditions\_era5.csv}
+daily maxima of 20--28~$^\circ$C, minima of 4--14~$^\circ$C and 12--13~h of sunshine per day. At the
+acquisition times, ERA5 total cloud cover was at most 27~\% and the downwelling short-wave irradiance
+712--825~W\,m$^{-2}$ (Table~\ref{tab:meteo}; also provided as \texttt{session\_conditions\_era5.csv}
 in the data record). In total the dataset contains 31 sessions and 124 cubes: 7 control sessions and
 8 sessions for each treated tray (one before and seven after contamination). The camera software stored each
 cube as an ENVI file pair (band-sequential, 16-bit unsigned integers, big-endian), whose header records the
@@ -202,7 +202,7 @@ Index & $\lambda$ (nm) & FWHM (nm) & Status & 10\ms & 15\ms & 20\ms & 25\ms & 25
 18--19 & 936.8--968.4 & -- & duplicate & & & & & \\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize $^a$ In 21 of the 31 cubes at 10\ms. At 10--20\ms the grass saturates in less than 3\,\% of
+\par\smallskip\footnotesize $^a$ In 21 of the 31 cubes at 10\ms. At 10--20\ms the grass saturates in less than 3~\% of
 pixels in every band.
 \end{table}
 
@@ -210,7 +210,7 @@ pixels in every band.
 \centering\footnotesize
 \caption{\textbf{Atmospheric conditions at the time of each 10\,ms cube.} Total cloud cover, downwelling
 short-wave irradiance and 2-m air temperature from the ERA5 reanalysis (Open-Meteo archive, grid point
-nearest to 38.99\,$^\circ$N, 3.92\,$^\circ$W), interpolated linearly in time to the acquisition time.}
+nearest to 38.99$^\circ$N, 3.92$^\circ$W), interpolated linearly in time to the acquisition time.}
 \label{tab:meteo}
 \begin{tabular}{llllrrrr}
 \toprule
@@ -253,7 +253,7 @@ Date & Day & Tray & Cube & UTC & Cloud (\%) & SW (W\,m$^{-2}$) & T (\,$^\circ$C)
 
 \subsection*{Band screening}
 Only 13 of the 20 bands (526--905\nm) have a factory radiometric gain and FWHM in the header; for the
-remaining seven (nominal 400--495\nm and 937--1000\nm, including the first band, labelled 1000\nm) both fields
+remaining seven (nominal 400--495\nm and 937--1,000\nm, including the first band, labelled 1,000\nm) both fields
 are zero. Pairwise correlation of the raw images shows that these seven layers are copies of the same
 image ($r\geq0.996$) and do not carry independent spectral information (Fig.~\ref{fig:qc}a). The 526\nm band
 shows an acquisition anomaly in 21 of the 31 cubes recorded at 10\ms: its digital numbers (DN) over grass are
@@ -275,10 +275,10 @@ number at 526 and 558\nm for every cube; red points mark the 21 cubes at 10\ms w
 \subsection*{Detection of the reference panel and the tray}
 The white panel was located automatically in every cube in the 905\nm band, the only band in which it never
 saturates, by searching the upper-left window of the image (rows 0--329, columns 0--219) for the bright
-square of about 110 pixels per side, lowering the brightness threshold from 100\,\% to 60\,\% of the window
+square of about 110 pixels per side, lowering the brightness threshold from 100~\% to 60~\% of the window
 maximum until a region of the expected size was found. The detected panels measure 99--116 by 72--110 pixels.
 For each band and exposure we recorded the mean, standard deviation and fraction of saturated
-(DN\,=\,65\,535) panel pixels. The tray was segmented in the 558\nm band of the 10\ms cube as the dark region
+(DN\,=\,65,535) panel pixels. The tray was segmented in the 558\nm band of the 10\ms cube as the dark region
 below 0.55 times the 99th percentile of the image (the black plastic contrasts with the bright paving) and its
 bounding box was reused for the other three exposures of the same session. A ring of dark plastic rim pixels,
 between the grass and the outer edge of the tray, was also extracted for each cube.
@@ -289,7 +289,7 @@ longer exposures in a growing number of NIR bands, so a conventional flat-field 
 not possible for the whole spectrum. No dark reference was recorded. We therefore computed a relative
 reflectance $R$ for the 10\ms cubes with a hybrid scheme (method A). In the NIR bands, where the panel is
 unsaturated (778.9--905.3\nm), $R_b = \mathrm{DN}_b / \overline{P}_b$, where $\overline{P}_b$ is the mean
-panel DN in band $b$ and the panel reflectance is taken as 1 (Spectralon reflects about 99\,\% of the
+panel DN in band $b$ and the panel reflectance is taken as 1 (Spectralon reflects about 99~\% of the
 incident light in this range; no certified per-band values were available). In the visible and red-edge bands (557.9--747.4\nm) the plastic rim of the tray was used as a
 secondary grey reference: $R_b = \mathrm{DN}_b / \overline{K}_b \cdot \rho_K$, where $\overline{K}_b$ is the
 median rim DN and $\rho_K$ is the rim reflectance, estimated as the median of $\overline{K}_b/\overline{P}_b$
@@ -304,17 +304,17 @@ transferring the calibration from the black rim of a treated tray $k$ imaged a f
 day: $f(b) \propto (\overline{K}^{m}_b/\overline{K}^{k}_b)\,(\overline{P}^{k}/\overline{P}^{m})_{\mathrm{NIR}}\,\rho_K^{k}$,
 where the ratio of illumination levels is taken from the unsaturated panel bands (810--905\nm) and $f$ is
 normalised to 1 over 779--842\nm. In the NIR, where the rim reflectance can be measured directly against the
-panel, this transfer reproduced the direct measurement within 2.2\,\% for all 24 pairs of control and treated
+panel, this transfer reproduced the direct measurement within 2.2~\% for all 24 pairs of control and treated
 cubes recorded on the same day. The median shape over the 24 pairs (0.55 at 558\nm, 0.80 at 653\nm and 1.00
-at 747\nm; coefficient of variation between pairs 2--16\,\%) was applied to all control cubes. The 15 and 20\ms cubes were calibrated
+at 747\nm; coefficient of variation between pairs 2--16~\%) was applied to all control cubes. The 15 and 20\ms cubes were calibrated
 with a variant (method A$'$) in which the rim is the reference in every band and its per-band reflectance
 $\rho_K(b)$ is taken from the 10\ms cube of the same session, which was recorded a minute earlier under the
-same illumination. The 25\ms cubes were not calibrated because up to 22\,\% of the grass pixels saturate in some
+same illumination. The 25\ms cubes were not calibrated because up to 22~\% of the grass pixels saturate in some
 bands (Table~\ref{tab:bands}).
 
 Method A was preferred after comparing it with two alternatives that avoid the visible panel bands: NIR-only
 reflectance and radiance-like values (DN multiplied by the header gain) normalised per pixel with the standard
-normal variate\cite{barnes1989}; the three versions of the sampled pixels are included in the release so that users can repeat it.
+normal variate (SNV)\cite{barnes1989}; the three versions of the sampled pixels are included in the release so that users can repeat it.
 
 \subsection*{Vegetation indices and masks of the damaged area}
 For every calibrated 10\ms cube we computed the normalised difference vegetation index,
@@ -328,7 +328,7 @@ by D.R.-L. against false-colour composites and the NDVI and NDRE maps and were a
 manual editing (Fig.~\ref{fig:mosaic}). Because NDVI responds to vegetation damage and not to the presence of
 the liquid, the masks do not mark the wet patch left by gasoline and thinner on days 0 and 1, which is
 visible in the false-colour images before the grass loses chlorophyll. For those four cubes we additionally
-provide the application zone, a disc of 110 pixels radius (about 3.9\,cm) centred on the tray, which users can
+provide the application zone, a disc of 110 pixels radius (about 3.9~cm) centred on the tray, which users can
 adopt as the contaminated label on the first two days.
 
 \begin{figure}[htbp]
@@ -343,7 +343,7 @@ evaluated interior, 40 pixels from the rim, when the whole interior is masked.}
 \end{figure}
 
 \subsection*{Derived pixel tables and reduced cubes}
-To support quick analyses without reading the full cubes, we sampled 3000 pixels (random seed 42) per cube from
+To support quick analyses without reading the full cubes, we sampled 3,000 pixels (random seed 42) per cube from
 the application zone, from four 90\,$\times$\,90-pixel squares at the tray corners and from the rim, plus a
 21\,$\times$\,21-pixel window centred on the panel, for all 124 cubes. The 10\ms samples are provided as tables
 in the three calibrations. In addition, the method-A and A$'$ reflectance cubes of 10, 15 and 20\ms were
@@ -359,7 +359,7 @@ hazardous waste.
 
 The dataset is available at Zenodo under a CC BY 4.0 licence\cite{hshd2026}. The raw cubes were first released
 at IEEE DataPort\cite{hshd2024}, where downloading requires an IEEE account; the Zenodo record contains them
-unchanged so that it is openly accessible and self-contained. The record holds 19 files (6.0\,GB;
+unchanged so that it is openly accessible and self-contained. The record holds 19 files (6.0~GB;
 Table~\ref{tab:records}), with MD5 checksums in \texttt{checksums\_md5.txt}. Cube identifiers combine the treatment
 letter with a four-digit counter (for example \texttt{g0005}); within each treatment, the cubes of a session are
 consecutive and ordered by exposure (10, 15, 20 and 25\ms), so that the 10\ms cubes are \texttt{x0001},
@@ -375,13 +375,13 @@ consecutive and ordered by exposure (10, 15, 20 and 25\ms), so that the 10\ms cu
 \toprule
 File & Format & Content & Size\\
 \midrule
-\texttt{raw\_*.zip} (4) & ENVI (\texttt{.hdr}+\texttt{.dat}) & 124 original cubes, 20 bands, uint16 & 5.2\,GB\\
-\texttt{reflectance\_10ms\_envi.zip} & ENVI & 31 calibrated tray cubes, 12 bands, float32 & 646\,MB\\
-\texttt{indices\_10ms\_envi.zip} & ENVI & NDVI and NDRE & 114\,MB\\
-\texttt{masks\_10ms\_envi.zip} & ENVI & damaged area and application zone & 0.5\,MB\\
-\texttt{reduced\_4x4.zip} & NPZ & 4\,$\times$\,4-binned cubes, 10/15/20\ms, with masks & 93\,MB\\
-\texttt{pixel\_tables.zip} & CSV (gzip) & sampled pixels, three calibrations & 19\,MB\\
-10 \texttt{.csv}/\texttt{.md}/\texttt{.txt} files & text & catalogue, quality control, regions, rim shape, tables, ERA5 conditions, README, licence, checksums & $<$1\,MB\\
+\texttt{raw\_*.zip} (4) & ENVI (\texttt{.hdr}+\texttt{.dat}) & 124 original cubes, 20 bands, uint16 & 5.2~GB\\
+\texttt{reflectance\_10ms\_envi.zip} & ENVI & 31 calibrated tray cubes, 12 bands, float32 & 646~MB\\
+\texttt{indices\_10ms\_envi.zip} & ENVI & NDVI and NDRE & 114~MB\\
+\texttt{masks\_10ms\_envi.zip} & ENVI & damaged area and application zone & 0.5~MB\\
+\texttt{reduced\_4x4.zip} & NPZ & 4\,$\times$\,4-binned cubes, 10/15/20\ms, with masks & 93~MB\\
+\texttt{pixel\_tables.zip} & CSV (gzip) & sampled pixels, three calibrations & 19~MB\\
+10 \texttt{.csv}/\texttt{.md}/\texttt{.txt} files & text & catalogue, quality control, regions, rim shape, tables, ERA5 conditions, README, licence, checksums & $<$1~MB\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -389,8 +389,8 @@ File & Format & Content & Size\\
 \begin{itemize}
   \item \textbf{\texttt{raw\_control.zip}, \texttt{raw\_gasoline.zip}, \texttt{raw\_thinner.zip},
   \texttt{raw\_motor\_oil.zip}} -- the 124 original ENVI pairs (\texttt{.hdr} text header and \texttt{.dat}
-  binary, band-sequential, 20\,$\times$\,1024\,$\times$\,1024, \texttt{uint16} big-endian, 40\,MiB each). The
-  band order follows the header \texttt{wavelength} field, whose first entry is the 1000\nm layer.
+  binary, band-sequential, 20\,$\times$\,1,024\,$\times$\,1,024, \texttt{uint16} big-endian, 40~MiB each). The
+  band order follows the header \texttt{wavelength} field, whose first entry is the 1,000\nm layer.
   \item \textbf{\texttt{catalogue.csv}} -- one row per cube: identifier, treatment, day after contamination, date,
   session number within the day, state (\texttt{control}, \texttt{pre\_contamination}, \texttt{contaminated}),
   acquisition time (UTC), exposure time, raw file name and the archive that contains it.
@@ -431,12 +431,12 @@ software. The seven uncalibrated layers were identified as duplicates and the 52
 
 \subsection*{Saturation}
 Table~\ref{tab:bands} and Fig.~\ref{fig:qc}b report the saturated fraction of the panel and of the grass. At
-10\ms the panel is saturated in 526--716\nm (99--100\,\% of its pixels) and in 28\,\% of its pixels at
+10\ms the panel is saturated in 526--716\nm (99--100~\% of its pixels) and in 28~\% of its pixels at
 747\nm, but never in 779--905\nm; at 15\ms saturation extends to 779\nm, at 20\ms to 874\nm and at 25\ms to
-all bands except 905\nm. The grass itself remains below saturation in at least 97\,\% of pixels in every band
-at 10--20\ms, whereas at 25\ms up to 22\,\% of the grass pixels saturate at 747\nm. At 10\ms the median grass
-signal uses between 6.5\,\% and 24\,\% of the 16-bit range depending on the band, and at 20\ms between 13\,\%
-and 47\,\%.
+all bands except 905\nm. The grass itself remains below saturation in at least 97~\% of pixels in every band
+at 10--20\ms, whereas at 25\ms up to 22~\% of the grass pixels saturate at 747\nm. At 10\ms the median grass
+signal uses between 6.5~\% and 24~\% of the 16-bit range depending on the band, and at 20\ms between 13~\%
+and 47~\%.
 
 \subsection*{Radiometric consistency}
 Before contamination the three treated trays have closely matching spectra (Fig.~\ref{fig:exposure}a--c):
@@ -446,7 +446,7 @@ NIR plateau, the shape expected for a healthy grass canopy. The control tray on 
 its visible reflectance was overestimated by a factor of about 1.8, an error that this release removes. Its median
 NDVI on day 0 (0.56) is slightly lower than that of the treated trays before contamination (0.61--0.62). The
 reflectance obtained at 15 and 20\ms with method A$'$ agrees with that at 10\ms with a median absolute difference of
-3--5\,\% and 3--6\,\% across bands, respectively, both before and after contamination (Fig.~\ref{fig:exposure}),
+3--5~\% and 3--6~\% across bands, respectively, both before and after contamination (Fig.~\ref{fig:exposure}),
 which shows that the rim-based transfer of the calibration is stable within a session.
 
 \begin{figure}[htbp]
@@ -460,9 +460,9 @@ trays before contamination (\textbf{a}--\textbf{c}) and on days 5--7 (\textbf{d}
 
 \subsection*{Expected spectral response to contamination}
 Figure~\ref{fig:spectra} shows the median spectrum of the application zone of each tray on each day. The control
-keeps the typical vegetation shape throughout the week, with day-to-day changes of the NIR plateau (down to $-15$\,\% at 842\nm) and of the red reflectance (down to
-$-32$\,\% at 653\nm) relative to day 0. Motor oil lowers the reflectance
-in all bands by 40--90\,\% from the first image after application, consistent with an opaque film on the
+keeps the typical vegetation shape throughout the week, with day-to-day changes of the NIR plateau (down to $-15$~\% at 842\nm) and of the red reflectance (down to
+$-32$~\% at 653\nm) relative to day 0. Motor oil lowers the reflectance
+in all bands by 40--90~\% from the first image after application, consistent with an opaque film on the
 leaves. Gasoline and thinner first lower the NIR plateau and then raise the red reflectance and flatten the red
 edge, the signs of chlorophyll loss and tissue dehydration commonly associated with vegetation
 stress\cite{horler1983,smith2004}. These responses are in the expected direction and magnitude, supporting the
@@ -478,7 +478,7 @@ sampled in the application zone of each tray, before contamination (grey dashed)
 \end{figure}
 
 \subsection*{Masks of the damaged area}
-In the control tray the masks cover at most 1.4\,\% of the tray interior on any day (Table~\ref{tab:area} and
+In the control tray the masks cover at most 1.4~\% of the tray interior on any day (Table~\ref{tab:area} and
 Fig.~\ref{fig:area}a), which bounds the false-positive rate of the criterion. In the treated trays the masked
 area grows over time, in agreement with the visual damage in the false-colour images (Fig.~\ref{fig:mosaic}):
 the motor-oil mask outlines the dark film from day 0, while the gasoline and thinner masks remain
@@ -506,7 +506,7 @@ Thinner & 0.61 & 0.62 & 0.52 & 0.38 & 0.31 & 0.30 & 0.26 & 0.22\\
 Motor oil & 0.62 & 0.49 & 0.40 & 0.39 & 0.34 & 0.35 & 0.29 & 0.31\\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize The 1\,\% before contamination is the threshold by construction (1st percentile).
+\par\smallskip\footnotesize The 1~\% before contamination is the threshold by construction (1st percentile).
 \end{table}
 
 \begin{figure}[htbp]
@@ -520,7 +520,7 @@ treated trays before contamination.}
 
 \subsection*{Separability of the classes}
 As an indicative check that the labels are learnable from the calibrated spectra, linear discriminant analysis
-and random forests\cite{pedregosa2011} trained on 2500 pixels per cube (12 reflectances and their 11 adjacent
+and random forests\cite{pedregosa2011} trained on 2,500 pixels per cube (12 reflectances and their 11 adjacent
 differences) and evaluated with leave-one-day-out cross-validation reached a balanced accuracy of 0.76 and 0.79, respectively, for the four-class problem (control, gasoline, thinner, motor oil; chance level 0.25).
 These figures are a baseline, not an optimised model.
 
@@ -542,7 +542,7 @@ These figures are a baseline, not an optimised model.
   accuracy because neighbouring pixels are correlated; leave-one-day-out or leave-one-session-out splits are
   preferable.
   \item \textbf{Illumination.} Images were taken outdoors under natural light. Sessions were restricted to late morning under clear or nearly clear skies,
-  but solar elevation and irradiance varied between sessions (about $\pm$7\,\% around the mean, according to
+  but solar elevation and irradiance varied between sessions (about $\pm$7~\% around the mean, according to
   ERA5); per-cube calibration with the panel and the rim compensates for most of this variation. On-site
   meteorological measurements were not recorded, and no rain fell during the experiment. Whether the trays were
   watered was not recorded either.
@@ -572,18 +572,6 @@ repository's README (\texttt{qc\_saturacion.py}, \texttt{extraer\_muestras.py}, 
 % ---------------------------------------------------------------------
 \bibliographystyle{naturemag}
 \bibliography{refs}
-
-\section*{Author Contributions}
-D.R.-L.: conceptualization, methodology, software, formal analysis, data curation, writing -- original draft,
-supervision. C.H.-O.: conceptualization, investigation (data acquisition), resources. F.C.-A.: software and
-resources (cloud hosting and connectivity of the image acquisition service). C.B.: methodology (experimental design),
-supervision. J.L.S.-M.: resources (camera and experimental site), investigation. J.B.-R.: resources, supervision.
-R.G.-L.: formal analysis, writing -- original draft (state of the art). M.A.-V.: software (algorithm development),
-formal analysis. V.B.-N.: methodology and formal analysis (statistical and fitting models). G.V.-O.: formal analysis
-(data analytics). All authors reviewed and edited the manuscript and approved the final version.
-
-\section*{Competing Interests}
-The authors declare no competing interests.
 
 \section*{Acknowledgements}
 We thank the projects ``Arquitectura Hardware para Clasificación de Reacciones Químicas con Firmas
